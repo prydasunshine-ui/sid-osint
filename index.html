@@ -814,7 +814,7 @@ function load(){
   try{
     let raw = localStorage.getItem(STORE);
     if(raw){const d = JSON.parse(raw); S = Object.assign(S,d); S.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),d.settings||{});}
-    Object.values(S.items).forEach(normItem);
+    Object.values(S.items).forEach(it=>{ normItem(it); fixSource(it); });
   }catch(e){console.warn('load',e)}
 }
 function save(){
@@ -925,8 +925,15 @@ function bingURL(q,mkt){ return `https://www.bing.com/news/search?q=${encodeURIC
 function resolveBing(u){ try{ const x=new URL(u); if(/bing\.com$/.test(x.hostname) && x.searchParams.get('url')) return x.searchParams.get('url'); }catch(e){} return u; }
 
 /* ---------- normalization ---------- */
+const BAD_SRC = /google news|bing|msn\.com|when:\d|\bOR\b|^"|news\.google/i;
+function fixSource(it){   // items saved by older versions
+  if(!it || it.seed || !BAD_SRC.test(it.source||'')) return;
+  const u = it.pubLink || (/news\.google|bing\.com/.test(it.link||'')? '' : it.link);
+  it.source = u? host(u).replace(/^www\./,'') : '';
+}
 function normalize(raw,task){
   let title = strip(raw.title); let source = raw.source||'';
+  if(BAD_SRC.test(source)) source='';   // a search feed's own title is not a news outlet
   if(task.kind==='google'){ const m = title.match(/^(.*)\s+-\s+([^-]{2,60})$/); if(m){ title=m[1].trim(); if(!source) source=m[2].trim(); } }
   let link = task.kind==='bing'? resolveBing(raw.link) : raw.link;
   let snippet = strip(raw.desc);
@@ -1094,6 +1101,7 @@ function enrich(it,force=false){
     let changed=false;
     let url = canFetchPage(it)? it.link : '';
     if(!url && /news\.google\.com/.test(it.link||'')){ url = await findPublisherLink(it); if(url){ it.link=url; it.origin='bing'; changed=true; } }
+    if(url && (!it.source || BAD_SRC.test(it.source))){ it.source=host(url).replace(/^www\./,''); changed=true; }
     if(url && (force || !it.content || it.content.length<1200)){
       try{ const r = await fetchArticle(it,url);
         if(r.body && r.body.length>(it.content||'').length){ it.content = r.body; delete it.contentTh; changed=true; }
@@ -1486,7 +1494,7 @@ function analyze(it){
   const text = itemText(it); const c = CAT[it.primary]||CATS[0]; const s = SUB[it.sub]||SUBS[0]; const tg=tagsOf(it);
   const where = detect(text,WHERE).slice(0,4); const who = detect(text,WHO).slice(0,5);
   const hows = detectHow(text).slice(0,3); const whys = detect(text,WHY).slice(0,2);
-  const src = it.source || host(it.link) || 'แหล่งข่าวเปิด'; const sd = thDate(it.pub,false,false);
+  const src = it.source || (/news\.google|bing\.com/.test(it.link||'')? '' : host(it.link)) || 'แหล่งข่าวเปิด'; const sd = thDate(it.pub,false,false);
   const news = it.newsTh || composeNews(it,{src,sd,where,who,hows,whys,c});
   const kp = placesRanked(((it.sents&&it.sents.list&&it.sents.list[0])||'')+' '+it.title);
   const kicker = it.seed? `${it.place} · ${it.datetxt}` : `${kp[0]||where[0]||s.name} · ${sd}`;
@@ -1636,7 +1644,7 @@ function updateStatusLine(){ setStatus(S.lastUpdate? `รวบรวมล่�
 function measuresHTML(ms){ return ms.map(([l,t])=>`<div class="mrow"><b>${esc(l)}</b><span>${esc(t)}</span></div>`).join(''); }
 function openDetail(id){
   const it=S.items[id]; if(!it) return; const A=analyze(it); const c=A.cat;
-  const src = it.source||host(it.link)||'แหล่งข่าวเปิด';
+  const src = it.source||(/news\.google|bing\.com/.test(it.link||'')?'':host(it.link))||'แหล่งข่าวเปิด';
   const busy = !it.seed && (enriching.has(id) || ((!it.enriched || !it.sents || it.enrV!==ENR_V) && (canFetchPage(it) || /news\.google\.com/.test(it.link||'') || (S.settings.translate && !isThai(it.title+(it.snippet||''))))));
   $('#dCat').innerHTML = `<span style="color:${c.color}">●</span> ${c.name} · ${esc(A.sub.name)}`;
   $('#dBody').innerHTML = `
