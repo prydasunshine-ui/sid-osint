@@ -125,6 +125,8 @@ select.in,input.in,textarea.in{padding:8px 10px;border-radius:10px;border:1px so
 .tag.loc{border-color:var(--accent);color:var(--accent)}
 .tag.key{border-color:var(--c);color:var(--c)}
 .sbadge{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:0 7px;font-weight:600}
+.sbadge.ai{background:#ede9fe;color:#5b21b6}:root[data-theme="dark"] .sbadge.ai{background:#2e1065;color:#ddd6fe}
+.aibox{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--card2)}
 .thumb img[src^="data:image/svg"]{object-fit:contain;background:#E2E8EB}
 .mimg img[src^="data:image/svg"]{object-fit:contain;background:#E2E8EB;max-height:340px}
 .more{display:flex;justify-content:center;margin:20px 0}
@@ -428,6 +430,16 @@ select.in{max-width:100%}.toolbar>*{min-width:0;max-width:100%}
   </div>
   <label class="toggle"><input type="checkbox" id="stTrans"> แปลหัวข้อข่าวภาษาต่างประเทศเป็นภาษาไทยอัตโนมัติ</label>
   <label class="toggle"><input type="checkbox" id="stOg"> ดึงเนื้อข่าวฉบับเต็มและรูปภาพจากหน้าข่าวต้นฉบับอัตโนมัติ (สำหรับเรียบเรียงเนื้อข่าว)</label>
+  <div class="aibox">
+    <label>เรียบเรียงข่าวด้วย AI (Claude API) — ใส่คีย์ของผู้ใช้เอง</label>
+    <div class="row" style="align-items:center">
+      <div style="flex:2;min-width:220px"><input class="in" id="stAiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></div>
+      <div style="flex:1;min-width:190px"><select class="in" id="stAiModel"><option value="claude-haiku-5-5">Claude Haiku 5.5 (เร็ว ประหยัด)</option><option value="claude-sonnet-5-5">Claude Sonnet 5.5 (สำนวนดีกว่า)</option></select></div>
+      <button class="btn sm" id="stAiTest" type="button">ทดสอบคีย์</button>
+    </div>
+    <label class="toggle"><input type="checkbox" id="stAiAuto"> เรียบเรียงข่าวใหม่ด้วย AI อัตโนมัติหลังรวบรวมแต่ละรอบ สูงสุด <select class="in" id="stAiMax" style="width:auto;display:inline-block;padding:2px 8px"><option>5</option><option>10</option><option>20</option><option>30</option></select> ข่าวต่อรอบ</label>
+    <div class="note">คีย์เก็บไว้เฉพาะในเบราว์เซอร์เครื่องนี้ ไม่ถูกบันทึกลงไฟล์สำรองข้อมูล และส่งตรงไปที่ api.anthropic.com เท่านั้น ระบบส่งหัวข้อ ข้อความย่อ และเนื้อข่าวจากแหล่งเปิดไปให้ AI เรียบเรียง ค่าใช้จ่ายคิดตามการใช้งานจริงในบัญชี Claude Console ของผู้ใช้ สมัครและสร้างคีย์ได้ที่ console.anthropic.com</div>
+  </div>
   <label>คำค้นรายพื้นที่ย่อย (แก้ไขได้ — JSON, th/en เป็นข้อความหรือรายการหลายคำค้น) • แผนก 1: thailand, asean, eastasia • แผนก 2: southasia, mideast • แผนก 3: europe, africa, americas</label>
   <textarea class="in" id="stQueries" style="min-height:160px"></textarea>
   <label>แหล่งข่าว RSS เพิ่มเติม (บรรทัดละ 1 แหล่ง: ชื่อ | URL | รหัสพื้นที่ย่อยเริ่มต้นหรือ - | กรอง/ไม่กรอง)</label>
@@ -476,7 +488,7 @@ select.in{max-width:100%}.toolbar>*{min-width:0;max-width:100%}
   <button id="bnAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button>
   <button id="bnSettings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>ตั้งค่า</button>
 </nav>
-<div class="selbar" id="selbar"><span>เลือกแล้ว <b id="selN">0</b> ข่าว</span><button class="btn primary sm" id="sbPptx">นำออก PowerPoint</button><button class="btn sm" id="sbDoc">ส่งออกเป็นรายงาน</button><button class="btn sm" id="sbMore">รูปแบบอื่น…</button><button class="btn sm" id="sbClear">ล้างการเลือก</button></div>
+<div class="selbar" id="selbar"><span>เลือกแล้ว <b id="selN">0</b> ข่าว</span><button class="btn primary sm" id="sbPptx">นำออก PowerPoint</button><button class="btn sm" id="sbDoc">ส่งออกเป็นรายงาน</button><button class="btn sm" id="sbAI">✦ เรียบเรียงด้วย AI</button><button class="btn sm" id="sbMore">รูปแบบอื่น…</button><button class="btn sm" id="sbClear">ล้างการเลือก</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -985,8 +997,12 @@ async function refresh(manual=false){
   render();
   if(S.settings.translate){ setStatus('กำลังแปลหัวข้อข่าวภาษาต่างประเทศ…'); await translateTitles(); render(); }
   if(S.settings.og){ // prepare full Thai news body for the newest items
-    const fresh = Object.values(S.items).filter(i=>(!i.enriched||!i.sents) && !i.manual).sort((a,b)=>b.pub-a.pub).slice(0,30);
+    const fresh = Object.values(S.items).filter(i=>(!i.enriched||!i.sents||i.enrV!==ENR_V) && !i.manual && !i.seed).sort((a,b)=>b.pub-a.pub).slice(0,30);
     await enrichMany(fresh,'กำลังเรียบเรียงเนื้อข่าวฉบับเต็ม'); render();
+  }
+  if(AIS().auto && aiKey()){
+    const todo = Object.values(S.items).filter(i=>!i.seed && !i.manual && !i.ai).sort((a,b)=>b.pub-a.pub).slice(0,AIS().max);
+    if(todo.length){ const r = await aiMany(todo); if(r.err) toast('AI: '+r.err,6000); }
   }
   save();
   setTimeout(()=>$('#prog').style.width='0',600);
@@ -1033,31 +1049,56 @@ async function translateLong(text){
 
 /* ---------- full-article fetch ---------- */
 function canFetchPage(it){ return it.link && !/news\.google\.com|bing\.com/.test(it.link); }
-async function fetchArticle(it){
-  const html = await fetchText(it.link,{timeout:18000});
+async function fetchArticle(it,url){
+  const html = await fetchText(url||it.link,{timeout:18000});
   const doc = new DOMParser().parseFromString(html,'text/html');
   const meta = n=>{ const m=doc.querySelector(`meta[property="${n}"],meta[name="${n}"]`); return m? m.getAttribute('content'):''; };
   const img = meta('og:image')||meta('twitter:image');
   const desc = meta('og:description')||meta('description');
-  doc.querySelectorAll('script,style,nav,header,footer,aside,form,figure,noscript').forEach(n=>n.remove());
-  const root = doc.querySelector('article')||doc.querySelector('[itemprop="articleBody"]')||doc.querySelector('main')||doc.body;
-  const ps = [...root.querySelectorAll('p')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>60 && !/cookie|subscribe|newsletter|สมัครสมาชิก|©/i.test(t));
-  let body = ps.slice(0,12).join('\n\n'); if(body.length>3500) body = body.slice(0,3500)+'…';
+  // many news sites carry the whole story in JSON-LD (NewsArticle.articleBody)
+  let ld='';
+  doc.querySelectorAll('script[type="application/ld+json"]').forEach(s=>{ if(ld) return;
+    try{ const walk=o=>{ if(!o||ld) return; if(Array.isArray(o)) return o.forEach(walk); if(typeof o==='object'){ if(typeof o.articleBody==='string' && o.articleBody.length>300) ld=o.articleBody; else if(o['@graph']) walk(o['@graph']); } }; walk(JSON.parse(s.textContent)); }catch(e){} });
+  doc.querySelectorAll('script,style,nav,header,footer,aside,form,figure,noscript,[class*="related"],[class*="newsletter"],[class*="share"],[class*="promo"]').forEach(n=>n.remove());
+  const root = doc.querySelector('[itemprop="articleBody"]')||doc.querySelector('.article-body,.article__body,.articleBody,.story-body,.entry-content,.post-content,.article-content,.story-content,#article-body,.c-article-body,.td-post-content')||doc.querySelector('article')||doc.querySelector('main')||doc.body;
+  const grab = el=>[...el.querySelectorAll('p')].map(p=>p.textContent.replace(/\s+/g,' ').trim()).filter(t=>t.length>50 && !/cookie|subscribe|newsletter|sign up|all rights reserved|สมัครสมาชิก|©/i.test(t));
+  let ps = grab(root); if(ps.length<3 && root!==doc.body){ const all=grab(doc.body); if(all.length>ps.length) ps=all; }
+  ps = ps.filter((t,i)=>ps.indexOf(t)===i);
+  let body = ps.slice(0,24).join('\n\n');
+  if(ld && strip(ld).length>body.length*1.15) body = strip(ld).replace(/\s{2,}/g,' ');
+  if(body.length>6000) body = body.slice(0,6000).replace(/\s\S*$/,'')+'…';
   return {image: img && /^https?:/.test(img)? img:'', desc: desc? strip(desc):'', body};
+}
+/* Google News links hide the publisher's address; find the same story's own page through a Bing search on the exact headline */
+const titleWords = t=>new Set(String(t||'').toLowerCase().replace(/\s+-\s+[^-]{2,60}$/,'').replace(/[^a-z0-9฀-๿ ]/g,' ').split(/\s+/).filter(w=>w.length>2));
+function titleSim(a,b){ const A=titleWords(a), B=titleWords(b); if(!A.size||!B.size) return 0; let k=0; A.forEach(w=>{ if(B.has(w)) k++; }); return k/Math.min(A.size,B.size); }
+async function findPublisherLink(it){
+  if(it.pubLink!==undefined) return it.pubLink;
+  it.pubLink='';
+  try{
+    const raws = await fetchRSS(bingURL(`"${it.title.slice(0,120)}"`, it.lang==='th'?'th-TH':'en-US'));
+    for(const r of raws.slice(0,8)){ const u=resolveBing(r.link||'');
+      if(u && /^https?:/.test(u) && !/bing\.com|news\.google\.com|msn\.com/.test(u) && titleSim(r.title,it.title)>=0.6){
+        it.pubLink=u; const d=strip(r.desc||''); if(d.length>(it.snippet||'').length && d.length>40){ it.snippet=d.slice(0,420); delete it.snippetTh; } break; } }
+  }catch(e){}
+  return it.pubLink;
 }
 /* full-text enrichment: fetch article body + translate, so เนื้อข่าว can be written from real content */
 const enriching = new Map();
+const ENR_V = 2;   // bump to re-read items enriched by an older, thinner method
 function enrich(it,force=false){
   if(!it) return Promise.resolve(false);
   if(enriching.has(it.id)) return enriching.get(it.id);
-  if(it.seed || (it.enriched && it.sents && !force)) return Promise.resolve(false);
+  if(it.seed || (it.enriched && it.sents && it.enrV===ENR_V && !force)) return Promise.resolve(false);
   const p = (async()=>{
     let changed=false;
-    if(canFetchPage(it) && (force || !it.content || it.content.length<400)){
-      try{ const r = await fetchArticle(it);
+    let url = canFetchPage(it)? it.link : '';
+    if(!url && /news\.google\.com/.test(it.link||'')){ url = await findPublisherLink(it); if(url){ it.link=url; it.origin='bing'; changed=true; } }
+    if(url && (force || !it.content || it.content.length<1200)){
+      try{ const r = await fetchArticle(it,url);
         if(r.body && r.body.length>(it.content||'').length){ it.content = r.body; delete it.contentTh; changed=true; }
         if(r.image && !it.image){ it.image=r.image; changed=true; }
-        if(r.desc && !it.snippet){ it.snippet=r.desc.slice(0,400); changed=true; }
+        if(r.desc && (!it.snippet || r.desc.length>it.snippet.length+30)){ it.snippet=r.desc.slice(0,420); delete it.snippetTh; changed=true; }
       }catch(e){}
     }
     if(S.settings.translate){
@@ -1068,13 +1109,13 @@ function enrich(it,force=false){
         if(!isThai(it.title) && !it.titleTh){ it.titleTh = (await gtx(it.title)).trim(); changed=true; }
       }catch(e){}
     }
-    if(!it.sents) it.sents = buildSentences(it);
-    it.enriched = true; save(); return changed;
+    if(!it.sents || changed) it.sents = it.sents || buildSentences(it);
+    it.enriched = true; it.enrV = ENR_V; save(); return changed;
   })().finally(()=>enriching.delete(it.id));
   enriching.set(it.id,p); return p;
 }
 async function enrichMany(items,label){
-  let done=0; const list = items.filter(i=>!i.enriched || !i.sents);
+  let done=0; const list = items.filter(i=>!i.enriched || !i.sents || i.enrV!==ENR_V);
   await pool(list,2,async it=>{ await enrich(it); done++; if(label) setStatus(`${label} ${done}/${list.length} รายการ`); });
   return list.length;
 }
@@ -1119,7 +1160,7 @@ function buildSentences(it){
   const thai = isThai(body) || (!body && isThai(it.snippet||''));
   let list = body ? (thai? splitTH(body) : splitEN(body)) : [];
   if(list.length<2 && it.snippet){ const extra = thai? splitTH(it.snippet) : splitEN(it.snippet); list = [...list, ...extra.filter(s=>!list.some(x=>x.slice(0,40)===s.slice(0,40)))]; }
-  return {lang: thai?'th':'en', list: list.slice(0,24)};
+  return {lang: thai?'th':'en', list: list.slice(0,30)};
 }
 async function translateLines(lines){
   const out = new Array(lines.length).fill(''); const batches=[]; let cur=[],len=0;
@@ -1196,7 +1237,7 @@ function composeNews(it,ctx){
   let lead = leadIdx>=0 ? th(0) : title;
   if(leadIdx>=0) used.add(0);
   if(baseLen(lead)<40 && title && !lead.includes(title.slice(0,20))) lead = `${title} ${lead}`;
-  parts.push(`เมื่อ ${sd} ${src} รายงานว่า ${lowerFirst(lead)}`);
+  parts.push(`เมื่อ ${sd} ${/^[A-Za-z]/.test(src)&&!/^สำนักข่าว/.test(src)?'สำนักข่าว ':''}${src} รายงานว่า ${lowerFirst(lead)}`);
   // WHEN + WHERE
   const allOrig = [it.title, ...(S_.list||[])].join(' ');
   const ev = findEventDate((S_.list[0]||'')+' '+(S_.list[1]||'')+' '+it.title, it.pub) || findEventDate(allOrig,it.pub);
@@ -1217,29 +1258,27 @@ function composeNews(it,ctx){
   // remaining sentences by role, in 5W1H order: HOW → impact → WHY → response → context → detail
   const byRole = {how:[],impact:[],why:[],response:[],context:[],detail:[]};
   for(let i=1;i<n;i++) byRole[roleOf(S_.list[i])].push(i);
-  const LIMIT = 1700; let size = parts.join(' ').length;
+  const LIMIT = 2600; let size = parts.join(' ').length;
   const take = (idxs,max,opener,joiner=' ')=>{
     const chosen=[];
     for(const i of idxs){ if(chosen.length>=max || used.has(i)) continue; const t=th(i); if(!t || size+t.length>LIMIT) continue; chosen.push(chosen.length? t : (SELF_LINKED.test(t)? t : lowerFirst(t))); used.add(i); size+=t.length+1; }
     if(chosen.length) parts.push((SELF_LINKED.test(chosen[0])? '' : opener) + chosen.join(joiner));
     return chosen.length;
   };
-  const howN = take(byRole.how,2,'สำหรับลักษณะและวิธีการกระทำ ');
-  if(!howN && hows.length) parts.push(`สำหรับลักษณะการกระทำที่ปรากฏ ได้แก่ ${listTH(hows.map(h=>h[2]))}`);
-  take(byRole.impact,2,'เหตุการณ์ดังกล่าวส่งผลให้ ');
-  const whyN = take(byRole.why,1,'ทั้งนี้ ');
-  if(!whyN && whys.length) parts.push(`โดยคาดว่ามีมูลเหตุจูงใจจาก${listTH(whys)}`);
-  take(byRole.response,3,'สำหรับความคืบหน้าของเหตุการณ์ ');
+  // the article's own sentences, in a 5W1H-friendly order, without stock phrases from the old counter-terrorism template
+  const howN = take(byRole.how,3,'');
+  take(byRole.impact,3,'');
+  take(byRole.why,2,'ทั้งนี้ ');
+  take(byRole.response,3,'ขณะที่ ');
   const rest=[]; for(let i=1;i<n;i++) if(!used.has(i) && roleOf(S_.list[i])!=='context') rest.push(i);
-  take(rest,4,'นอกจากนี้ ');
-  take(byRole.context,2,'ทั้งนี้ ');
+  take(rest,6,'นอกจากนี้ ');
+  take(byRole.context,3,'ทั้งนี้ ');
   // gaps that a writer must still verify
   const gaps=[];
   if(!evTxt && !/เมื่อ(วัน|\s*\d)/.test(parts.slice(0,2).join(' '))) gaps.push('วันเวลาเกิดเหตุที่แน่ชัด');
   if(!place.length) gaps.push(n<2? 'สถานที่เกิดเหตุโดยละเอียด':'สถานที่เกิดเหตุ');
   if(!who.length && n<2) gaps.push('ตัวบุคคลหรือหน่วยงานที่เกี่ยวข้อง');
-  if(!howN && !hows.length) gaps.push('วิธีการกระทำโดยละเอียด');
-  if(n<2) parts.push('ทั้งนี้ แหล่งข่าวเผยแพร่ข้อมูลเพียงเบื้องต้น' + (gaps.length? ` ยังไม่เปิดเผย${listTH(gaps)}` : '') + ' ควรติดตามข้อเท็จจริงเพิ่มเติมจากข่าวต้นฉบับ');
+  if(n<2) parts.push('ทั้งนี้ ระบบดึงได้เพียงหัวข่าวและข้อความย่อจากแหล่งข่าว' + (gaps.length? ` ยังไม่ปรากฏ${listTH(gaps)}` : '') + ' ควรเปิดข่าวต้นฉบับเพื่อตรวจสอบรายละเอียด');
   else if(gaps.length) parts.push(`อย่างไรก็ดี รายงานยังไม่ระบุ${listTH(gaps)}`);
   // alleged-crime disclaimer
   const alleged = /\b(charged|indicted|accused|alleged|arrested|suspects?)\b|ตั้งข้อหา|ข้อกล่าวหา|ผู้ต้องหา|ถูกจับ|จับกุม|ฟ้อง/i.test(allOrig+' '+parts.join(' '));
@@ -1249,6 +1288,180 @@ function composeNews(it,ctx){
   return parts.map(p=>tidyTH(p)).filter(Boolean).join(' ').replace(/\s{2,}/g,' ');
 }
 
+/* ---------- AI rewrite (Claude API, the user's own key; called straight from this browser) ---------- */
+const AI_KEY_STORE='sidosint_ai_key';   // kept apart from S, so backups never carry the key
+const AIS = ()=>Object.assign({model:'claude-haiku-5-5',auto:false,max:10},S.settings.ai||{});
+function aiKey(){ try{ return localStorage.getItem(AI_KEY_STORE)||''; }catch(e){ return ''; } }
+function setAiKey(k){ try{ if(k) localStorage.setItem(AI_KEY_STORE,k); else localStorage.removeItem(AI_KEY_STORE); }catch(e){} }
+function aiErr(status,j){
+  const m=(j&&j.error&&j.error.message)||'';
+  if(status===401) return 'คีย์ Claude API ไม่ถูกต้อง';
+  if(status===403) return 'คีย์นี้ไม่มีสิทธิ์ใช้งานโมเดลที่เลือก';
+  if(status===404) return 'ไม่พบโมเดลที่เลือก ลองเปลี่ยนโมเดลในหน้าตั้งค่า';
+  if(status===429) return 'เรียกใช้งานถี่เกินไปหรือเกินโควตา รอสักครู่แล้วลองใหม่';
+  if(status===400 && /credit|balance|billing/i.test(m)) return 'เครดิตในบัญชี Claude API ไม่พอ';
+  if(status>=500) return 'บริการ Claude ขัดข้องชั่วคราว ลองใหม่ภายหลัง';
+  return m || ('HTTP '+status);
+}
+async function aiCall(messages,{system='',max=1800}={}){
+  const key=aiKey(); if(!key) throw Object.assign(new Error('ยังไม่ได้ใส่คีย์ Claude API ในหน้าตั้งค่า'),{fatal:true});
+  let r;
+  try{ r = await withTimeout(fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'x-api-key':key,'anthropic-version':'2023-06-01','content-type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:AIS().model,max_tokens:max,system,messages})}),120000); }
+  catch(e){ throw new Error(e.message==='timeout'?'AI ตอบช้าเกินไป ลองใหม่อีกครั้ง':'เชื่อมต่อ api.anthropic.com ไม่ได้ (เครือข่ายอาจปิดกั้น)'); }
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw Object.assign(new Error(aiErr(r.status,j)),{fatal:[401,403,404].includes(r.status)||/เครดิต/.test(aiErr(r.status,j))});
+  return (j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+}
+const AI_SYSTEM = `คุณเป็นนักวิเคราะห์ข่าวกรองทางยุทธศาสตร์ของหน่วยงานความมั่นคงไทย หน้าที่คือเรียบเรียงข่าวจากแหล่งข่าวเปิด (OSINT) ที่ได้รับ เป็นภาษาไทยทางการแบบรายงานข่าวกรอง
+
+หลักการ
+- ใช้เฉพาะข้อเท็จจริงที่อยู่ในข้อมูลที่ได้รับเท่านั้น ห้ามเติมชื่อ ตัวเลข วันที่ หรือเหตุการณ์จากความรู้ของตนเอง ถ้าข้อมูลมีน้อยให้เขียนสั้นตามที่มี และระบุว่ารายละเอียดใดยังไม่ปรากฏ
+- เรียบเรียงด้วยสำนวนของตนเอง ไม่แปลตรงตัวทีละประโยค
+- ชื่อบุคคล องค์กร และสถานที่สำคัญ เมื่อกล่าวถึงครั้งแรกให้ใส่ชื่อภาษาอังกฤษในวงเล็บ ระบุตำแหน่งของบุคคลตามที่ข่าวระบุ
+- ข้อกล่าวหาหรือคำกล่าวอ้างที่ยังไม่ยืนยัน ให้ระบุว่าเป็นการกล่าวอ้างของฝ่ายใด
+- วันที่ใช้รูปแบบ "5 ธ.ค. 2569" (พ.ศ.)
+
+ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น ตามโครงสร้างนี้
+{"title":"หัวข้อข่าวภาษาไทย กระชับ ไม่เกิน 120 ตัวอักษร",
+ "news":"เนื้อข่าวย่อหน้าเดียว ขึ้นต้นว่า เมื่อ [วันที่เผยแพร่] สำนักข่าว [ชื่อแหล่งข่าว] รายงานว่า ... ครอบคลุม ใคร ทำอะไร ที่ไหน เมื่อไร อย่างไร เพราะเหตุใด และตัวเลขสำคัญ ความยาวประมาณ 120-250 คำ หรือสั้นกว่าถ้าข้อมูลมีน้อย",
+ "cons":"ข้อพิจารณาและแนวโน้ม 2-4 ประโยค นัยเชิงยุทธศาสตร์ของเหตุการณ์ และประเด็นที่ควรติดตามต่อ",
+ "impact":"ผลกระทบต่อไทย 1-3 ประโยค ด้านความมั่นคง การทูต เศรษฐกิจ หรือคนไทยในพื้นที่ ถ้าไม่กระทบโดยตรงให้ระบุว่าไม่ส่งผลกระทบโดยตรงต่อไทย แล้วบอกผลทางอ้อมที่ควรติดตาม",
+ "level":"neg หรือ pos หรือ none (ผลต่อไทย: เชิงลบ/เชิงบวก/ไม่ประเมินหรือเป็นกลาง)",
+ "dom":"มิติหลักตาม PMESII หนึ่งค่า: pol (การเมือง) mil (การทหาร) eco (เศรษฐกิจ) soc (สังคม) info (สารสนเทศ) infra (โครงสร้างพื้นฐาน)",
+ "place":"สถานที่หลักของเหตุการณ์เป็นภาษาไทย เช่น ช่องแคบฮอร์มุซ หรือ กรุงเคียฟ ยูเครน ถ้าไม่ระบุให้เป็นค่าว่าง"}
+
+ตัวอย่างสำนวนเนื้อข่าว: "เมื่อ 4 ธ.ค. 2569 สำนักข่าว Al Jazeera รายงานว่า การโจมตีเรือในและรอบช่องแคบฮอร์มุซทวีความรุนแรงขึ้น โดยองค์การทางทะเลระหว่างประเทศ (IMO) ยืนยันเหตุการณ์ที่เกี่ยวกับเรือพาณิชย์แล้วอย่างน้อย 150 ครั้ง ณ 2 ธ.ค. 2569 ..."`;
+function aiInput(it){
+  const c=CAT[it.primary]||CATS[0], s=SUB[it.sub]||SUBS[0];
+  const body=[it.content,(!it.content&&it.contentTh)||''].filter(Boolean).join('\n').slice(0,9000);
+  return [`แหล่งข่าว: ${it.source||host(it.link)||'แหล่งข่าวเปิด'}`, `วันที่เผยแพร่: ${thDate(it.pub,false,false)}`, `พื้นที่รับผิดชอบ: ${c.name} › ${s.name}`,
+    `หัวข้อต้นฉบับ: ${it.title}`, it.snippet?`ข้อความย่อ: ${it.snippet}`:'', body?`เนื้อข่าวต้นฉบับ:\n${body}`:'เนื้อข่าวต้นฉบับ: (ดึงไม่ได้ มีเพียงหัวข้อและข้อความย่อ)', it.link?`ลิงก์: ${it.link}`:''].filter(Boolean).join('\n');
+}
+function aiParse(txt){
+  const a=txt.indexOf('{'), b=txt.lastIndexOf('}'); if(a<0||b<a) throw new Error('AI ตอบกลับไม่อยู่ในรูปแบบที่อ่านได้');
+  const o=JSON.parse(txt.slice(a,b+1)); const S_=v=>typeof v==='string'? v.replace(/\s+/g,' ').trim() : '';
+  const out={title:S_(o.title),news:S_(o.news),cons:S_(o.cons),impact:S_(o.impact),level:S_(o.level),dom:S_(o.dom),place:S_(o.place)};
+  if(baseLen(out.news)<40) throw new Error('AI ตอบเนื้อข่าวสั้นเกินไป');
+  return out;
+}
+async function aiRewrite(it){
+  await enrich(it).catch(()=>{});
+  const txt = await aiCall([{role:'user',content:aiInput(it)}],{system:AI_SYSTEM,max:2000});
+  const o = aiParse(txt);
+  it.ai = {model:AIS().model, at:Date.now(), prev:{titleTh:it.titleTh,newsTh:it.newsTh,consTh:it.consTh,impactTh:it.impactTh,level:it.level,dom:it.dom,place:it.place}};
+  if(o.title) it.titleTh=o.title;
+  it.newsTh=o.news; if(o.cons) it.consTh=o.cons; if(o.impact) it.impactTh=o.impact;
+  if(['pos','neg','none'].includes(o.level)) it.level=o.level;
+  if(IDEO[o.dom]) it.dom=o.dom;
+  if(o.place) it.place=o.place;
+  TAG_CACHE.clear(); if(typeof GEO_CC!=='undefined') GEO_CC.delete(it.id); save();
+  return o;
+}
+function aiRevert(it){
+  if(!it.ai) return; const p=it.ai.prev||{};
+  ['titleTh','newsTh','consTh','impactTh','level','dom','place'].forEach(k=>{ if(p[k]===undefined) delete it[k]; else it[k]=p[k]; });
+  delete it.ai; TAG_CACHE.clear(); if(typeof GEO_CC!=='undefined') GEO_CC.delete(it.id); save();
+}
+async function aiMany(items,label='AI กำลังเรียบเรียงข่าว'){
+  let done=0, ok=0, err='';
+  for(const it of items){
+    try{ await aiRewrite(it); ok++; }catch(e){ err=e.message; if(e.fatal) break; }
+    done++; setStatus(`${label} ${done}/${items.length} รายการ`); if(done%3===0) render();
+  }
+  render(); return {ok,err};
+}
+/* ---------- considerations & trend (rule-based, used when neither the seed nor AI supplied them) ---------- */
+const EVT = [
+ {id:'clash', cp:'ใน', re:/\b(exchang\w* (of )?(artillery |gun)?fire|artillery|gunfire|clash\w*|collid\w*|collision|water cannon|fired (on|at)|shell(ed|ing)|air ?strikes?|strikes? on|attack(ed|s)?|drone attacks?|missile attacks?|skirmish\w*|ambush\w*|rammed|intercept\w*|shot down)\b|ปะทะ|ยิงใส่|ยิงปะทะ|ปืนใหญ่|โจมตี|ฉีดน้ำ|ถล่ม|สกัดกั้น/i,
+  ph:'การเผชิญหน้าและการใช้กำลัง', imp:'สะท้อนว่าความขัดแย้งในพื้นที่ยังอยู่ในระดับที่อาจยกระดับได้ และเพิ่มความเสี่ยงจากการคำนวณผิดพลาดของฝ่ายต่าง ๆ',
+  watch:'การตอบโต้ของคู่กรณี ความถี่และความรุนแรงของเหตุการณ์ในช่วงต่อไป และบทบาทของมหาอำนาจหรือองค์การระหว่างประเทศในการลดความตึงเครียด'},
+ {id:'nuclear', re:/\b(nuclear|uranium|enrich(ed|ment)|IAEA|warheads?)\b|นิวเคลียร์|ยูเรเนียม|หัวรบ/i,
+  ph:'ประเด็นนิวเคลียร์', imp:'เป็นปัจจัยเสี่ยงต่อระบอบการไม่แพร่ขยายอาวุธนิวเคลียร์และเสถียรภาพของภูมิภาค',
+  watch:'ผลการพิจารณาขององค์การระหว่างประเทศ มาตรการกดดันหรือคว่ำบาตรเพิ่มเติม และท่าทีของมหาอำนาจ'},
+ {id:'exercise', cp:'ของ', re:/\b(military exercises?|joint exercises?|drills?|war ?games?|patrols?|manoeuvr\w*|maneuver\w*|show of force)\b|ซ้อมรบ|ฝึกร่วม|การฝึกทางทหาร|ลาดตระเวน/i,
+  ph:'การฝึกและการแสดงกำลังทางทหาร', imp:'เป็นการส่งสัญญาณทางยุทธศาสตร์และทดสอบความพร้อมรบ มากกว่าบ่งชี้การเตรียมใช้กำลังในทันที',
+  watch:'ขนาด พื้นที่ และระยะเวลาของการฝึก ประเทศที่เข้าร่วม และปฏิกิริยาของประเทศที่เกี่ยวข้อง'},
+ {id:'arms', re:/\b(arms (deal|sales?|package)|weapons? (deliver\w*|package|systems?)|air defen[cs]e|missile systems?|fighter jets?|procure\w*|military aid|batter(y|ies)|defen[cs]e budget)\b|จัดซื้อ|ส่งมอบอาวุธ|ยุทโธปกรณ์|ความช่วยเหลือทางทหาร|งบประมาณกลาโหม/i,
+  ph:'การจัดหาและเสริมสร้างขีดความสามารถทางทหาร', imp:'อาจเปลี่ยนดุลกำลังในพื้นที่ และสะท้อนการจัดขั้วความร่วมมือด้านความมั่นคง',
+  watch:'ระยะเวลาการส่งมอบหรือการนำเข้าประจำการ ขีดความสามารถที่เพิ่มขึ้นจริง และท่าทีของฝ่ายตรงข้าม'},
+ {id:'crime', re:/\b(scam\w*|traffick\w*|narcotic\w*|drugs? (trade|smuggl\w*|seizure)|smuggl\w*|money laundering|organi[sz]ed crime)\b|สแกม|ค้ามนุษย์|ยาเสพติด|ลักลอบ|ฟอกเงิน|อาชญากรรมข้ามชาติ/i,
+  ph:'อาชญากรรมข้ามชาติ', imp:'เป็นภัยความมั่นคงรูปแบบใหม่ที่อาศัยช่องว่างการบังคับใช้กฎหมายตามแนวชายแดน และเชื่อมโยงกับเครือข่ายอิทธิพลในภูมิภาค',
+  watch:'ผลการปราบปรามและความร่วมมือข้ามพรมแดน การย้ายฐานของเครือข่าย และผลต่อพื้นที่ชายแดนไทย'},
+ {id:'cyber', cp:'ที่เกี่ยวข้องกับ', re:/\b(cyber\w*|hack(ed|ers?|ing)?|ransomware|disinformation|misinformation|propaganda|influence (operations?|campaigns?)|deepfakes?)\b|ไซเบอร์|แฮก|ข้อมูลบิดเบือน|ข่าวปลอม|โฆษณาชวนเชื่อ/i,
+  ph:'ปฏิบัติการด้านไซเบอร์และสารสนเทศ', imp:'สะท้อนการใช้พื้นที่ไซเบอร์และสื่อเป็นเครื่องมือสร้างอิทธิพล ซึ่งระบุผู้กระทำได้ยากและขยายผลได้รวดเร็ว',
+  watch:'ผู้อยู่เบื้องหลัง เป้าหมายที่ถูกโจมตี ความเสียหายต่อระบบสำคัญ และมาตรการป้องกันของหน่วยงานที่เกี่ยวข้อง'},
+ {id:'sanction', re:/\b(sanctions?|tariffs?|export controls?|embargo|trade (war|deal|talks|agreement)|import duties|section 301)\b|คว่ำบาตร|ภาษีนำเข้า|มาตรการภาษี|ควบคุมการส่งออก|ข้อตกลงการค้า/i,
+  ph:'มาตรการทางเศรษฐกิจและการค้า', imp:'เป็นการใช้เครื่องมือทางเศรษฐกิจเพื่อกดดันหรือต่อรองทางการเมือง และอาจกระทบห่วงโซ่อุปทานของภูมิภาค',
+  watch:'มาตรการตอบโต้ของคู่กรณี รายการสินค้าหรือภาคธุรกิจที่ได้รับผลกระทบ และการปรับตัวของประเทศคู่ค้า'},
+ {id:'election', re:/\b(elections?|votes?|voting|ballots?|parliament\w*|coalition|impeach\w*|resign(ed|ation)?|coup|no-confidence|protests?|protesters?|rall(y|ies))\b|เลือกตั้ง|ลงคะแนน|รัฐสภา|ลาออก|รัฐประหาร|ไม่ไว้วางใจ|ประท้วง|ชุมนุม/i,
+  ph:'พลวัตทางการเมืองภายใน', imp:'อาจส่งผลต่อเสถียรภาพของรัฐบาลและทิศทางนโยบายทั้งภายในและต่างประเทศ',
+  watch:'การจัดตั้งหรือปรับเปลี่ยนรัฐบาล ท่าทีของฝ่ายค้านและกองทัพ และผลต่อนโยบายต่างประเทศ'},
+ {id:'talks', re:/\b(talks?|negotiat\w*|summit|met with|meeting|visit(s|ed)?|agreements?|accord|treaty|memorandum|MoU|signed|ceasefire|peace (deal|plan|process))\b|เจรจา|ประชุม|หารือ|เยือน|ข้อตกลง|ลงนาม|ความตกลง|บันทึกความเข้าใจ|หยุดยิง|สันติภาพ/i,
+  ph:'ความเคลื่อนไหวทางการทูต', imp:'สะท้อนความพยายามจัดความสัมพันธ์หรือหาทางออกผ่านช่องทางการทูต แต่ผลในทางปฏิบัติขึ้นกับการนำข้อตกลงไปดำเนินการ',
+  watch:'ผลการเจรจาและการนำข้อตกลงไปปฏิบัติ ท่าทีของประเทศที่ไม่ได้อยู่ในการเจรจา และสัญญาณการเปลี่ยนแปลงนโยบาย'},
+ {id:'infra', re:/\b(rail(way)?s?|high-speed rail|ports?|pipelines?|undersea cables?|power grids?|dams?|bridges?|airports?|infrastructure|data cent(er|re)s?|semiconductor plants?)\b|รถไฟ|ท่าเรือ|ท่อส่ง|สายเคเบิลใต้น้ำ|โครงข่ายไฟฟ้า|เขื่อน|สะพาน|โครงสร้างพื้นฐาน/i,
+  ph:'โครงการและความมั่นคงของโครงสร้างพื้นฐาน', imp:'มีนัยต่อความเชื่อมโยงทางเศรษฐกิจของภูมิภาค และการแข่งขันอิทธิพลของมหาอำนาจผ่านการลงทุน',
+  watch:'แหล่งเงินทุนและความคืบหน้าของโครงการ ผู้ได้ประโยชน์ทางยุทธศาสตร์ และความเสี่ยงด้านความมั่นคงของโครงสร้างพื้นฐานสำคัญ'},
+ {id:'humanitarian', cp:'ใน', re:/\b(refugees?|displaced|humanitarian|famine|migrants?|evacuat\w*|casualt\w*|civilians? killed|death toll)\b|ผู้ลี้ภัย|ผู้พลัดถิ่น|มนุษยธรรม|อดอยาก|อพยพ|ผู้เสียชีวิต/i,
+  ph:'สถานการณ์ด้านมนุษยธรรม', imp:'อาจขยายผลเป็นปัญหาการโยกย้ายถิ่นฐานและเพิ่มแรงกดดันต่อประเทศเพื่อนบ้าน',
+  watch:'จำนวนผู้ได้รับผลกระทบ การเข้าถึงความช่วยเหลือ และการเคลื่อนย้ายข้ามพรมแดน'},
+ {id:'economy', re:/\b(oil|gas|LNG|crude|OPEC|energy|prices?|inflation|interest rates?|currency|GDP|recession|economic growth|exports?|investment)\b|น้ำมัน|ก๊าซ|พลังงาน|ราคา|เงินเฟ้อ|อัตราดอกเบี้ย|ค่าเงิน|การส่งออก|การลงทุน/i,
+  ph:'ความเคลื่อนไหวทางเศรษฐกิจ', imp:'อาจส่งผลต่อเนื่องถึงต้นทุนพลังงาน การค้า และเสถียรภาพทางเศรษฐกิจของภูมิภาค',
+  watch:'ทิศทางราคาพลังงานและสินค้า มาตรการของรัฐบาลและธนาคารกลาง และผลต่อการค้าการลงทุนของไทย'}
+];
+const EVT_DOM = {
+ pol:{ph:'พัฒนาการทางการเมือง', imp:'มีนัยต่อเสถียรภาพทางการเมืองและการจัดความสัมพันธ์ระหว่างประเทศในภูมิภาค', watch:'ท่าทีของรัฐบาลและฝ่ายที่เกี่ยวข้อง และผลต่อนโยบายต่างประเทศ'},
+ mil:{ph:'ความเคลื่อนไหวทางทหาร', imp:'มีนัยต่อดุลกำลังและสภาวะแวดล้อมด้านความมั่นคงของภูมิภาค', watch:'การวางกำลังและเจตนาที่แสดงออก โดยแยกการแสดงศักยภาพออกจากการเตรียมใช้กำลังจริง'},
+ eco:{ph:'ความเคลื่อนไหวทางเศรษฐกิจ', imp:'อาจส่งผลต่อการค้า การลงทุน และห่วงโซ่อุปทานของภูมิภาค', watch:'มาตรการของรัฐบาลและผลต่อภาคเศรษฐกิจที่เกี่ยวข้อง'},
+ soc:{ph:'พัฒนาการทางสังคม', imp:'อาจส่งผลต่อความมั่นคงภายในและความเชื่อมั่นของประชาชน', watch:'การขยายตัวของปัญหาและมาตรการรับมือของทางการ'},
+ info:{ph:'ความเคลื่อนไหวด้านสารสนเทศ', imp:'สะท้อนบทบาทของสื่อและพื้นที่ไซเบอร์ในการแข่งขันทางยุทธศาสตร์', watch:'แหล่งที่มาของข้อมูล การขยายผล และมาตรการรับมือ'},
+ infra:{ph:'พัฒนาการด้านโครงสร้างพื้นฐาน', imp:'มีนัยต่อความเชื่อมโยงและการแข่งขันอิทธิพลผ่านการลงทุน', watch:'ความคืบหน้าของโครงการและความเสี่ยงด้านความมั่นคง'},
+ other:{ph:'เหตุการณ์นี้', imp:'ควรประเมินนัยต่อสถานการณ์ในภูมิภาคเมื่อมีข้อมูลเพิ่มเติม', watch:'พัฒนาการของสถานการณ์และข้อเท็จจริงเพิ่มเติม'}
+};
+function eventType(it){
+  const title=[it.title,it.titleTh].filter(Boolean).join(' ');
+  const body=[it.snippet,(it.sents&&it.sents.list||[]).slice(0,4).join(' '),it.content&&it.content.slice(0,1500)].filter(Boolean).join(' ');
+  let best=null, bs=0;
+  EVT.forEach((e,k)=>{ const g=new RegExp(e.re.source,'gi'); const t=(title.match(g)||[]).length, b=(body.match(g)||[]).length; const sc=t*3+Math.min(b,4)-k*0.01; if((t||b) && sc>bs){ bs=sc; best=e; } });
+  return best;
+}
+function relatedNews(it,days=30){
+  const tg=tagsOf(it), g=tg.groups[0], dom=domOf(it), cs=geoCountriesOf(it), mainC=[...cs][0];
+  const since=Date.now()-days*864e5, out=[];
+  for(const x of Object.values(S.items)){ if(x.id===it.id || x.pub<since || x.primary!==it.primary || titleSim(x.title,it.title)>=0.75) continue;   // same story from another outlet is not a pattern
+    const tx=tagsOf(x); if((g && tx.groups.includes(g)) || (mainC && domOf(x)===dom && geoCountriesOf(x).has(mainC))) out.push(x); }
+  const topic = g? `เกี่ยวกับ${GROUP[g].name}` : (mainC && GEO.c[mainC])? `${dom!=='other'?'ด้าน'+IDEO[dom].th:''}ที่เกี่ยวข้องกับ${GEO.c[mainC][0]}` : '';
+  return {list:out.sort((a,b)=>b.pub-a.pub), topic};
+}
+function composeCons(it){
+  const ev=eventType(it), dom=domOf(it), base=ev||EVT_DOM[dom]||EVT_DOM.other;
+  let loc='', prep='ใน', isC=false, countries=[];
+  try{ const L=geoLocate(it); const m=L.main;
+    if(m.prec!=='region'){ loc=m.label;
+      const org=loc.match(/^(นาโต|สหภาพยุโรป|สหประชาชาติ)\s*\(/);
+      if(org){ loc=org[1]; prep='ในกรอบ'; } else if(m.prec==='country'){ isC=true; prep=(ev&&ev.cp)||'ของ'; } }
+    countries=[...geoCountriesOf(it)].map(k=>GEO.c[k][0]).filter(n=>n!==loc && n!==m.label).slice(0,3); }catch(e){}
+  const parts=[];
+  // 1) what the event means
+  let s1=base.ph + (loc? prep+loc : (ev?'ครั้งนี้':''));
+  if(ev && (ev.id==='clash'||ev.id==='talks') && isC && loc && countries.length){ s1=`${base.ph}ระหว่าง${loc}กับ${countries.shift()}`; }
+  if(countries.length) s1+=` ซึ่งเกี่ยวข้องกับ${listTH(countries)}`;
+  parts.push(`${s1} ${base.imp}`);
+  // 2) is it part of a pattern? (from the news this system has collected)
+  const R=relatedNews(it);
+  if(R.topic){
+    if(R.list.length){ const last=R.list[0];
+      parts.push(`ในรอบ 30 วันที่ผ่านมา คลังข่าวมีข่าว${R.topic}${/[^\u0E00-\u0E7F]$/.test(R.topic)?' ':''}อีก ${R.list.length} เรื่อง ล่าสุดเมื่อ ${thDate(last.pub,false,false)} เรื่อง “${clip(last.titleTh||last.title,90)}” แสดงว่าประเด็นนี้ยังมีพัฒนาการต่อเนื่อง`); }
+    else parts.push(`คลังข่าวรอบ 30 วันยังไม่พบข่าว${R.topic}${/[^\u0E00-\u0E7F]$/.test(R.topic)?' ':''}เรื่องอื่น จึงควรติดตามว่าเป็นเหตุการณ์เฉพาะครั้งหรือจุดเริ่มของพัฒนาการใหม่`);
+  }
+  // 3) what to watch
+  parts.push(`ประเด็นที่ควรติดตาม ได้แก่ ${base.watch}`);
+  // 4) source caution
+  const raw=[it.title,it.snippet,it.content].filter(Boolean).join(' ');
+  if(/\b(accus\w*|claim(ed|s)?|alleg\w*|denied|denies|blamed)\b|กล่าวหา|อ้างว่า|ปฏิเสธ/i.test(raw)) parts.push('ข้อมูลบางส่วนเป็นคำกล่าวอ้างของคู่กรณี ควรตรวจสอบกับแหล่งข่าวอื่นก่อนนำไปประเมิน');
+  else if(!(it.sents&&it.sents.list&&it.sents.list.length>=3)) parts.push('ข้อมูลจากแหล่งข่าวยังมีจำกัด ควรติดตามรายละเอียดเพิ่มเติมก่อนสรุปผล');
+  return parts.map(p=>p.replace(/\s{2,}/g,' ').trim()).join(' ');
+}
 /* ---------- analysis (5W1H / considerations / measures) ---------- */
 function itemText(it){ return [it.title,it.titleTh,it.snippet,it.snippetTh,it.content,it.newsTh,it.place,it.tag].filter(Boolean).join(' '); }
 function catStats(catId){
@@ -1280,13 +1493,14 @@ function analyze(it){
   const st = catStats(c.id);
   let trend = `จากข้อมูลที่ระบบรวบรวมได้ ในรอบ 7 วันล่าสุดพบข่าวของ${c.name} จำนวน ${st.a} รายการ เทียบกับ ${st.b} รายการในช่วง 7 วันก่อนหน้า สะท้อนแนวโน้ม${trendWord(st)}`;
   if(st.methods.length) trend += ` โดยมิติที่มีข่าวมากที่สุด ได้แก่ ${listTH(st.methods.map(d=>IDEO[d].th))}`;
-  if(it.seed) trend='';
+  trend='';   // the issue-level trend now sits inside the considerations
   const spec=[]; const gn=tg.groups.map(g=>GROUP[g].name).slice(0,3); const doms=tg.ideos.filter(i=>i!=='other').map(i=>IDEO[i]);
   if(doms.length) spec.push(`ข่าวนี้จัดอยู่ในมิติ${listTH(doms.map(d=>`${d.th} (${d.code})`))} ตามหลัก PMESII`);
   if(gn.length) spec.push(`เกี่ยวข้องกับประเด็นหรือองค์กร ${listTH(gn)}`);
-  if(hows.length) spec.push(`ลักษณะการดำเนินการที่ปรากฏ ได้แก่ ${listTH(hows.map(h=>h[2]))}`);
+  { const ac=who.filter(w=>!GENERIC_WHO.test(w)).slice(0,3), pl=where.slice(0,2);
+    if(ac.length||pl.length) spec.unshift(`ข่าวนี้เกี่ยวข้องกับ${ac.length?listTH(ac):''}${ac.length&&pl.length?' ใน':''}${pl.length?(ac.length?'':'พื้นที่')+listTH(pl):''}`); }
   doms.slice(0,2).forEach(d=>{ if(d.cons) spec.push(d.cons); });
-  const cons = it.consTh || [...spec,s.consider].join(' ');
+  const cons = it.consTh || composeCons(it);
   const level=levelOf(it);
   let impact = it.impactTh;
   if(!impact){ const p=[s.impact]; const d0=doms[0];
@@ -1423,17 +1637,19 @@ function measuresHTML(ms){ return ms.map(([l,t])=>`<div class="mrow"><b>${esc(l)
 function openDetail(id){
   const it=S.items[id]; if(!it) return; const A=analyze(it); const c=A.cat;
   const src = it.source||host(it.link)||'แหล่งข่าวเปิด';
-  const busy = !it.seed && (enriching.has(id) || ((!it.enriched || !it.sents) && (canFetchPage(it) || (S.settings.translate && !isThai(it.title+(it.snippet||''))))));
+  const busy = !it.seed && (enriching.has(id) || ((!it.enriched || !it.sents || it.enrV!==ENR_V) && (canFetchPage(it) || /news\.google\.com/.test(it.link||'') || (S.settings.translate && !isThai(it.title+(it.snippet||''))))));
   $('#dCat').innerHTML = `<span style="color:${c.color}">●</span> ${c.name} · ${esc(A.sub.name)}`;
   $('#dBody').innerHTML = `
    <div class="mimg" style="--c:${c.color}">${it.image?`<img src="${esc(it.image)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'ph\\'>${svg(c.id).replace(/"/g,'&quot;')}</div>'">`:`<div class="ph">${svg(c.id)}</div>`}</div>
    ${it.link?`<div class="cap">${esc(it.caption || ('ภาพประกอบ: ภาพข่าวจาก '+src))} · <a href="${esc(it.imglink||it.link)}" target="_blank" rel="noopener noreferrer">ดูภาพข่าวต้นฉบับที่ ${esc(src)} ↗</a></div>`:''}
    <div class="mcont" style="--c:${c.color}">
-    <div class="kicker">${it.seed?`<span class="sbadge">ข้อมูลตั้งต้น</span> `:''}${it.tag?esc(it.tag)+' · ':''}${esc(A.kicker)}</div><div class="tags" style="margin:6px 0 2px">${A.tags.ideos.filter(i=>i!=='other').map(i=>`<span class="tag" style="border-color:${IDEO[i].color};color:${IDEO[i].color}">${IDEO[i].code} · ${esc(IDEO[i].th)}</span>`).join('')}${A.tags.groups.map(g=>`<span class="tag key">${esc(GROUP[g].name)}</span>`).join('')}</div>
+    <div class="kicker">${it.seed?`<span class="sbadge">ข้อมูลตั้งต้น</span> `:''}${it.ai?`<span class="sbadge ai" title="${esc(it.ai.model)}">เรียบเรียงโดย AI</span> `:''}${it.tag?esc(it.tag)+' · ':''}${esc(A.kicker)}</div><div class="tags" style="margin:6px 0 2px">${A.tags.ideos.filter(i=>i!=='other').map(i=>`<span class="tag" style="border-color:${IDEO[i].color};color:${IDEO[i].color}">${IDEO[i].code} · ${esc(IDEO[i].th)}</span>`).join('')}${A.tags.groups.map(g=>`<span class="tag key">${esc(GROUP[g].name)}</span>`).join('')}</div>
     <h2>${esc(it.titleTh||it.title)}</h2>${it.titleTh?`<div class="orig" style="color:var(--muted);font-size:13px">ต้นฉบับ: ${esc(it.title)}</div>`:''}
     <div class="row" style="margin-top:10px">
       ${it.link?`<a class="btn sm" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${svg('ext')} เปิดข่าวต้นฉบับ</a>`:''}
-      ${!it.manual && !it.seed && (canFetchPage(it)||!isThai(it.title))?`<button class="btn sm" id="dFull">${busy?'กำลังเรียบเรียงเนื้อข่าว…':'เรียบเรียงเนื้อข่าวใหม่'}</button>`:''}
+      ${!it.manual && !it.seed && (canFetchPage(it)||!isThai(it.title)||/news\.google\.com/.test(it.link||''))?`<button class="btn sm" id="dFull">${busy?'กำลังเรียบเรียงเนื้อข่าว…':'เรียบเรียงเนื้อข่าวใหม่'}</button>`:''}
+      ${!it.seed?`<button class="btn sm" id="dAI">✦ ${it.ai?'ให้ AI เรียบเรียงอีกครั้ง':'เรียบเรียงด้วย AI'}</button>`:''}
+      ${it.ai?`<button class="btn sm" id="dAIundo">คืนเป็นฉบับระบบ</button>`:''}
       <button class="btn sm" data-pin="${it.id}">${it.pinned?'✓ เลือกไว้แล้ว (กดเพื่อยกเลิก)':'เลือกข่าวนี้เพื่อนำออก'}</button>
       <button class="btn sm" id="dExport">ส่งออกเป็นรายงาน (Word)</button>
       <button class="btn sm" id="dPptx">ส่งออกข่าวนี้ (PowerPoint)</button>
@@ -1441,7 +1657,7 @@ function openDetail(id){
     </div>
     <div class="sec"><h4><i></i>มิติหลักตาม PMESII <select class="in" id="dDom" style="margin-left:auto;padding:2px 8px;font-size:13px" aria-label="มิติหลักตาม PMESII">${IDEOS.map(d=>`<option value="${d.id}" ${A.tags.ideos[0]===d.id?'selected':''}>${d.code} · ${d.th}</option>`).join('')}</select></h4><div class="in"><p class="ind" style="color:var(--muted);font-size:14px">ระบบจัดมิติจากคำสำคัญในข่าว เลือกใหม่ได้หากไม่ตรง มิติหลักใช้จัดหมวดข่าวในรายงานและสไลด์</p></div></div>
     <div class="sec"><h4><i></i>เนื้อข่าว</h4><div class="in"><p class="ind">${esc(A.news)}</p>${busy?'<p class="note" style="margin:6px 0 0">กำลังดึงเนื้อข่าวฉบับเต็มและแปลเป็นภาษาไทย เนื้อข่าวจะปรับให้สมบูรณ์ขึ้นโดยอัตโนมัติ…</p>':''}</div></div>
-    <div class="sec"><h4><i></i>ข้อพิจารณาและแนวโน้ม</h4><div class="in"><p class="ind">${esc(A.cons)}</p>${it.seed?'':`<p class="ind" style="color:var(--muted);font-size:14px">${esc(A.trend)}</p>`}</div></div>
+    <div class="sec"><h4><i></i>ข้อพิจารณาและแนวโน้ม</h4><div class="in"><p class="ind">${esc(A.cons)}</p>${A.trend?`<p class="ind" style="color:var(--muted);font-size:14px">${esc(A.trend)}</p>`:''}</div></div>
     <div class="sec impact"><h4><i></i>ผลกระทบต่อไทย <select class="in" id="dLevel" style="margin-left:auto;padding:2px 8px;font-size:13px" aria-label="ระดับผลกระทบต่อไทย">${Object.entries(LEVEL).map(([k,v])=>`<option value="${k}" ${A.level===k?'selected':''}>${v.t}</option>`).join('')}</select></h4><div class="in"><p class="ind">${esc(A.impact)}</p>${it.seed?'':'<p class="note" style="margin:6px 0 0">ข้อความและระดับผลกระทบนี้เป็นร่างจากระบบอัตโนมัติ ควรตรวจทานก่อนนำเสนอ</p>'}</div></div>
     ${geoSectionHTML(it)}
     <div class="note">แหล่งข่าว: ${(it.sources||[[src,it.link]]).filter(s=>s[0]).map(s=>s[1]?`<a href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`:esc(s[0])).join(' • ')}<br>${it.seed? 'ฐานข้อมูลกรณีศึกษาเรียบเรียงจากแหล่งข่าวเปิด ณ วันที่รวบรวม ควรตรวจสอบความคืบหน้าของเหตุการณ์จากแหล่งข่าวต้นฉบับก่อนนำไปอ้างอิง' : 'เนื้อข่าว การพิจารณา และแนวทางป้องกัน เรียบเรียงโดยระบบอัตโนมัติจากแหล่งข่าวเปิด ควรตรวจสอบกับข่าวต้นฉบับก่อนนำไปอ้างอิง'}</div>
@@ -1453,6 +1669,11 @@ function openDetail(id){
   if(busy) enrich(it).then(rerender);
   const f=$('#dFull'); if(f) f.onclick=async()=>{ f.disabled=true; f.textContent='กำลังเรียบเรียงเนื้อข่าว…';
     delete it.contentTh; delete it.snippetTh; delete it.sents; delete it.sentsTh; const ch = await enrich(it,true); rerender(); toast(ch?'ปรับปรุงเนื้อข่าวแล้ว':'ไม่พบเนื้อหาเพิ่มเติมจากหน้าต้นฉบับ (เว็บไซต์อาจปิดกั้น)'); };
+  const ai=$('#dAI'); if(ai) ai.onclick=async()=>{ if(!aiKey()){ toast('ใส่คีย์ Claude API ในหน้าตั้งค่าก่อน',5000); return openSettings(); }
+    ai.disabled=true; ai.textContent='AI กำลังเรียบเรียง…';
+    try{ await aiRewrite(it); rerender(); toast('AI เรียบเรียงข่าวแล้ว ตรวจทานกับข่าวต้นฉบับก่อนใช้งาน',5000); }
+    catch(e){ ai.disabled=false; ai.textContent='✦ เรียบเรียงด้วย AI'; toast('AI เรียบเรียงไม่สำเร็จ: '+e.message,6000); } };
+  const au=$('#dAIundo'); if(au) au.onclick=()=>{ aiRevert(it); rerender(); toast('คืนเป็นฉบับที่ระบบเรียบเรียงแล้ว'); };
   $('#dLevel').onclick=e=>e.stopPropagation(); $('#dDom').onclick=e=>e.stopPropagation();
   $('#dDom').onchange=e=>{ it.dom=e.target.value; TAG_CACHE.clear(); save(); openDetail(id); render(); toast('บันทึกมิติหลักแล้ว'); };
   $('#dLevel').onchange=e=>{ it.level=e.target.value; if(it.seed){ S.seedLv=S.seedLv||{}; S.seedLv[id]=it.level; } save(); openDetail(id); render(); toast('บันทึกระดับผลกระทบแล้ว'); };
@@ -1670,7 +1891,7 @@ function geoIndex(){
   L.sort((x,y)=>y.len-x.len); return GEO_IDX=L;
 }
 /* every named place/country in the text; longer names claim their span first (ทะเลจีนใต้ before จีน) */
-const GEO_STOP='องค์การความร่วมมือเซี่ยงไฮ้|Shanghai Cooperation Organisation|Shanghai Cooperation Organization|Jerusalem Post|Times of Israel|Bangkok Post|Japan Times|South China Morning Post|Tehran Times|Kyiv Independent|Kyiv Post|Washington Post|New York Times|Gulf News|Arab News|Khmer Times|Phnom Penh Post|Manila Times|Jakarta Post|Taipei Times|Korea Herald|Korea Times|Hindustan Times|Times of India|Moscow Times|Philippine Star|Philippine Daily Inquirer|Vietnam News|Myanmar Now|Nation Thailand|Thai PBS|Global Times|China Daily|Japan Today|New Straits Times|Straits Times|Brussels Signal|Ghana News Agency|Pakistan Today|Express Tribune|Kuwait Times|Saudi Gazette|Egypt Independent|Libya Observer|Africa Center|BBC Thai|Voice of America|Radio Free Asia|Radio Free Europe';
+const GEO_STOP='Pro-Russian|Pro-Russia|Pro-Chinese|Pro-China|Pro-Beijing|Pro-Western|Pro-Iranian|Pro-Iran|Pro-Israel|Pro-Israeli|Pro-Palestinian|Pro-Ukrainian|Pro-Kremlin|Anti-Russian|Anti-China|Anti-Chinese|Anti-American|Anti-Western|องค์การความร่วมมือเซี่ยงไฮ้|Shanghai Cooperation Organisation|Shanghai Cooperation Organization|Jerusalem Post|Times of Israel|Bangkok Post|Japan Times|South China Morning Post|Tehran Times|Kyiv Independent|Kyiv Post|Washington Post|New York Times|Gulf News|Arab News|Khmer Times|Phnom Penh Post|Manila Times|Jakarta Post|Taipei Times|Korea Herald|Korea Times|Hindustan Times|Times of India|Moscow Times|Philippine Star|Philippine Daily Inquirer|Vietnam News|Myanmar Now|Nation Thailand|Thai PBS|Global Times|China Daily|Japan Today|New Straits Times|Straits Times|Brussels Signal|Ghana News Agency|Pakistan Today|Express Tribune|Kuwait Times|Saudi Gazette|Egypt Independent|Libya Observer|Africa Center|BBC Thai|Voice of America|Radio Free Asia|Radio Free Europe';
 function geoSegBounds(text){ const set=new Set([0,text.length]); if(typeof RPT_SEG!=='undefined' && RPT_SEG){ for(const sg of RPT_SEG.segment(text)){ set.add(sg.index); set.add(sg.index+sg.segment.length); } } else return null; return set; }
 function geoHits(text){
   const claimed=[], hits=[]; if(!text) return hits; let bounds;
@@ -1813,7 +2034,7 @@ function exportTXT(items){
   L.push('ไม่จัดชั้นความลับ (ข้อมูลจากแหล่งข่าวเปิด)','บรรยายสรุปสถานการณ์ทางยุทธศาสตร์',`ณ วันที่ ${thDate(Date.now(),true)}`,line,'1. บรรยายสรุป',B.overview,'',B.trends,'',B.thai,'',line,'2. รายละเอียดข่าวสาร');
   let n=0; for(const c of CATS){ const list=B.byCat[c.id]; if(!list) continue; L.push('',`【${c.no}. ${c.name}】`);
     for(const it of list){ n++; const A=analyze(it);
-      L.push('',`ข่าวที่ ${n}: ${it.titleTh||it.title}`,`${A.sub.name} · มิติ${IDEO[domOf(it)].th} (${IDEO[domOf(it)].code}) · ${A.kicker}`,'','เนื้อข่าว',A.news,'','ข้อพิจารณาและแนวโน้ม',A.cons,A.trend,'',`ผลกระทบต่อไทย (${LEVEL[A.level].t})`,A.impact,`แหล่งข่าว: ${A.src}${it.link?' ('+it.link+')':''}`); } }
+      L.push('',`ข่าวที่ ${n}: ${it.titleTh||it.title}`,`${A.sub.name} · มิติ${IDEO[domOf(it)].th} (${IDEO[domOf(it)].code}) · ${A.kicker}`,'','เนื้อข่าว',A.news,'','ข้อพิจารณาและแนวโน้ม',A.cons,'',`ผลกระทบต่อไทย (${LEVEL[A.level].t})`,A.impact,`แหล่งข่าว: ${A.src}${it.link?' ('+it.link+')':''}`); } }
   L.push('',line,'ผู้จัดทำ: ร.อ. นพพล ไทรพันธ์ น.ปฏิบัติการต่อต้านข่าวกรอง กตข.สนข.ขว.ทหาร','ไม่จัดชั้นความลับ');
   download(`SID-OSINT-${stamp()}.txt`,'﻿'+L.join('\r\n'),'text/plain;charset=utf-8'); toast('สร้างไฟล์ข้อความเรียบร้อย');
 }
@@ -2017,6 +2238,7 @@ function openSettings(){
   $('#stQueries').value = JSON.stringify(st.queries,null,1);
   $('#stFeeds').value = st.feeds.map(f=>[f.name,f.url,f.cat||'-',f.filter?'กรอง':'ไม่กรอง'].join(' | ')).join('\n');
   $('#stProxies').value = st.proxies.join('\n');
+  { const a=AIS(); $('#stAiKey').value=aiKey(); $('#stAiModel').value=a.model; $('#stAiAuto').checked=!!a.auto; $('#stAiMax').value=String(a.max); }
   $('#srcStatus').innerHTML = S.srcStatus.length? S.srcStatus.map(s=>`<div><span>${esc(s.name)}</span><span class="${s.ok?'okc':'badc'}">${s.ok?'สำเร็จ ('+s.n+' ใหม่)':'ล้มเหลว'}</span></div>`).join('') : 'ยังไม่มีข้อมูล';
   openModal('#mSettings');
 }
@@ -2027,6 +2249,7 @@ function saveSettings(){
   st.feeds = $('#stFeeds').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[1]&&/^https?:/.test(a[1])).map(a=>({name:a[0]||host(a[1]),url:a[1],cat:SUB[a[2]]?a[2]:'',filter:!/ไม่กรอง|no/i.test(a[3]||''),region:''}));
   st.proxies = $('#stProxies').value.split('\n').map(x=>x.trim()).filter(Boolean);
   if(!st.proxies.length) st.proxies=[...DEFAULT_PROXIES];
+  setAiKey($('#stAiKey').value.trim()); st.ai={model:$('#stAiModel').value, auto:$('#stAiAuto').checked, max:+$('#stAiMax').value};
   save(); closeModals(); updateStatusLine(); toast('บันทึกการตั้งค่าแล้ว');
 }
 
@@ -2058,6 +2281,13 @@ function bind(){
   $('#btnExport').onclick=()=>{ $('#exScope').value = selCount()? 'pinned':'view'; if(!$('#exDate').value) $('#exDate').valueAsDate=new Date(); openModal('#mExport'); };
   $('#sbPptx').onclick=()=>{ $('#exScope').value='pinned'; runExport('pptx'); };
   $('#sbDoc').onclick=()=>{ $('#exScope').value='pinned'; runExport('doc'); };
+  $('#sbAI').onclick=async()=>{ const sel=Object.values(S.items).filter(i=>i.pinned && !i.seed); if(!sel.length) return toast('ข่าวที่เลือกเป็นข้อมูลตั้งต้นทั้งหมด ไม่ต้องเรียบเรียงใหม่'); if(!aiKey()){ toast('ใส่คีย์ Claude API ในหน้าตั้งค่าก่อน',5000); return openSettings(); }
+    const b=$('#sbAI'); b.disabled=true; const r=await aiMany(sel); b.disabled=false; updateStatusLine(); toast(r.ok? `AI เรียบเรียงแล้ว ${r.ok}/${sel.length} ข่าว`+(r.err?` • ${r.err}`:'') : 'AI เรียบเรียงไม่สำเร็จ: '+r.err,6000); };
+  $('#stAiTest').onclick=async()=>{ const b=$('#stAiTest'); const old=aiKey(); setAiKey($('#stAiKey').value.trim()); const m=S.settings.ai; S.settings.ai=Object.assign({},AIS(),{model:$('#stAiModel').value});
+    b.disabled=true; b.textContent='กำลังทดสอบ…';
+    try{ await aiCall([{role:'user',content:'ตอบคำว่า OK เท่านั้น'}],{max:10}); toast('เชื่อมต่อ Claude API สำเร็จ',4000); }
+    catch(e){ toast('ทดสอบไม่สำเร็จ: '+e.message,6000); setAiKey(old); }
+    finally{ S.settings.ai=m; b.disabled=false; b.textContent='ทดสอบคีย์'; } };
   $('#sbMore').onclick=()=>{ $('#exScope').value='pinned'; if(!$('#exDate').value) $('#exDate').valueAsDate=new Date(); openModal('#mExport'); };
   $('#sbClear').onclick=()=>{ Object.values(S.items).forEach(i=>i.pinned=false); save(); render(); toast('ล้างการเลือกแล้ว'); };
   $('#btnSettings').onclick=openSettings;
